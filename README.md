@@ -1,10 +1,10 @@
 # 4ndrs Gentoo overlay
 
-This overlay provides live source ebuilds for two desktop applications.
+This overlay builds two desktop applications from source.
 
 - [AniTrack](https://github.com/4ndrs/anitrack) tracks anime on AniList.
 - [PureViewer](https://github.com/4ndrs/pureviewer) displays images on
-  Wayland, including HEIC photos.
+  Wayland, including HEIC photos. Choose a versioned release or the live build.
 
 Both live ebuilds fetch the upstream default branch and Cargo dependencies
 during unpack, then build with the checked-in Cargo.lock. Each installs an
@@ -19,7 +19,7 @@ eselect repository add 4ndrs git https://github.com/4ndrs/gentoo-overlay.git
 emaint sync -r 4ndrs
 ```
 
-For each application you want, add only its exact live keyword entry below
+For each application you want, add the matching keyword entry below
 to `/etc/portage/package.accept_keywords` or to a file inside that directory.
 Run the corresponding `emerge` command as root.
 
@@ -35,36 +35,53 @@ emerge --ask =media-video/anitrack-9999::4ndrs
 
 ## PureViewer
 
+Enable `de265` on `media-libs/libheif` for HEIC decoding. If disabled,
+add `media-libs/libheif de265` to `/etc/portage/package.use` or a file
+inside that directory. For the file picker, configure a portal with a
+file chooser backend or install Zenity.
+
+Choose one build. Both use slot `0`, so switching replaces the installed
+build. Both install `pureviewer` and its `pview` symlink. The launcher and
+icon make PureViewer available in **Open With** and leave existing file
+associations unchanged.
+
+### Versioned release
+
+Wait for the upstream 0.1.0 release and its overlay update before using
+this command. On stable amd64, accept this version specifically.
+
+```text
+=media-gfx/pureviewer-0.1.0::4ndrs ~amd64
+```
+
+If switching from live, remove the PureViewer `9999` keyword entry first.
+
+```sh
+emerge --ask =media-gfx/pureviewer-0.1.0::4ndrs
+```
+
+### Live source
+
+To follow the upstream default branch, opt in to this exact live ebuild.
+
 ```text
 =media-gfx/pureviewer-9999::4ndrs **
 ```
-
-Enable `de265` on `media-libs/libheif` for HEIC decoding. If disabled,
-add `media-libs/libheif de265` to `/etc/portage/package.use` or a file
-inside that directory.
 
 ```sh
 emerge --ask =media-gfx/pureviewer-9999::4ndrs
 ```
 
-Run `pureviewer` or `pview` in a Wayland session. For the file picker,
-configure a portal with a file chooser backend or install Zenity. The
-launcher and icon make PureViewer available in **Open With** and leave
-existing file associations unchanged.
-
-A [versioned package](https://github.com/4ndrs/gentoo-overlay/issues/1)
-is planned. Live and release builds share slot `0`, so switching replaces
-the installed build. To switch to a release once available, remove the
-`9999` keyword entry, accept the release keyword if needed, and emerge
-the exact release version. To return to live builds, use the entry and
-command above.
-
 ## Update
 
-Run `emaint sync -r 4ndrs` as root to refresh the ebuilds. To fetch the
-latest upstream code and rebuild on demand, repeat the `emerge` command
-under [AniTrack](#anitrack) or [PureViewer](#pureviewer). Syncing alone
-leaves the installed applications unchanged.
+Run `emaint sync -r 4ndrs` as root to refresh the ebuilds. Syncing alone
+leaves installed applications unchanged.
+
+- For [AniTrack](#anitrack) or [PureViewer live](#live-source), repeat
+  the corresponding `emerge` command to fetch and rebuild the latest source.
+- For a PureViewer release, update any version-specific keyword entry
+  when a new release is available. Run
+  `emerge --ask --update media-gfx/pureviewer::4ndrs` to review the upgrade.
 
 ## Maintain
 
@@ -77,6 +94,11 @@ pkgcheck scan --exit error media-video/anitrack
 pkgcheck scan --exit error media-gfx/pureviewer
 ```
 
-Test installation from a registered checkout before publishing build changes.
+For a versioned PureViewer update, verify the published source archive
+against the approved revision and SHA256SUMS. Check the crate list and
+licenses against the released Cargo.lock. Run
+`ebuild media-gfx/pureviewer/pureviewer-0.1.0.ebuild manifest` with the
+new version and repeat the package scan. Test installation from a
+registered checkout before publishing build changes.
 
 The ebuilds use GPL-2. AniTrack and PureViewer use GPL-3.0-or-later.

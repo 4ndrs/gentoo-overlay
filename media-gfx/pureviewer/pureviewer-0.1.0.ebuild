@@ -1,0 +1,347 @@
+# Copyright 2026 PureViewer contributors
+# Distributed under the terms of the GNU General Public License v2
+
+EAPI=8
+
+CRATES="
+	ab_glyph@0.2.33
+	ab_glyph_rasterizer@0.1.10
+	adler2@2.0.1
+	ahash@0.8.17
+	android-activity@0.6.2
+	android_system_properties@0.1.7
+	arboard@3.7.0
+	arrayvec@0.7.9
+	atomic-waker@1.1.2
+	autocfg@1.5.2
+	bit-set@0.8.0
+	bit-vec@0.8.0
+	bitflags@1.3.2
+	bitflags@2.13.2
+	block2@0.5.1
+	block2@0.6.2
+	bumpalo@3.20.4
+	bytemuck@1.25.2
+	bytemuck_derive@1.12.1
+	byteorder-lite@0.1.0
+	calloop@0.13.0
+	calloop@0.14.5
+	calloop-wayland-source@0.3.0
+	calloop-wayland-source@0.4.2
+	cc@1.15.0
+	cfg-if@1.0.5
+	cfg_aliases@0.2.2
+	cgl@0.3.2
+	clipboard-win@5.5.0
+	codespan-reporting@0.12.0
+	color_quant@1.1.0
+	concurrent-queue@2.5.0
+	core-foundation@0.9.4
+	core-foundation-sys@0.8.7
+	core-graphics@0.23.2
+	core-graphics-types@0.1.3
+	crc32fast@1.5.6
+	crossbeam-utils@0.8.23
+	crunchy@0.2.4
+	cursor-icon@1.2.0
+	dispatch@0.2.0
+	dispatch2@0.3.1
+	displaydoc@0.2.7
+	dlib@0.5.3
+	document-features@0.2.12
+	downcast-rs@1.2.1
+	dpi@0.1.2
+	dunce@1.0.5
+	ecolor@0.33.3
+	eframe@0.33.3
+	egui@0.33.3
+	egui-wgpu@0.33.3
+	egui-winit@0.33.3
+	egui_glow@0.33.3
+	emath@0.33.3
+	epaint@0.33.3
+	epaint_default_fonts@0.33.3
+	equivalent@1.0.3
+	errno@0.3.15
+	error-code@3.4.0
+	fastrand@2.5.0
+	fax@0.2.7
+	fdeflate@0.3.7
+	find-msvc-tools@0.1.18
+	flate2@1.1.11
+	foldhash@0.2.0
+	foreign-types@0.5.0
+	foreign-types-macros@0.2.4
+	foreign-types-shared@0.3.1
+	form_urlencoded@1.2.3
+	futures-core@0.3.34
+	futures-task@0.3.34
+	futures-util@0.3.34
+	gethostname@1.1.0
+	getrandom@0.4.4
+	gif@0.14.2
+	gl_generator@0.14.0
+	glow@0.16.0
+	glutin@0.32.3
+	glutin-winit@0.5.0
+	glutin_egl_sys@0.7.1
+	glutin_wgl_sys@0.6.1
+	half@2.7.1
+	hashbrown@0.16.1
+	hashbrown@0.17.2
+	hermit-abi@0.5.3
+	hexf-parse@0.2.1
+	icu_collections@2.4.0
+	icu_locale_core@2.4.0
+	icu_normalizer@2.4.0
+	icu_normalizer_data@2.4.0
+	icu_properties@2.4.0
+	icu_properties_data@2.4.0
+	icu_provider@2.4.0
+	idna@1.1.0
+	idna_adapter@1.2.2
+	image@0.25.10
+	image-webp@0.2.5
+	indexmap@2.15.0
+	jni@0.22.5
+	jni-macros@0.22.5
+	jni-sys@0.3.1
+	jni-sys@0.4.1
+	jni-sys-macros@0.4.1
+	jobserver@0.1.36
+	js-sys@0.3.107
+	khronos_api@3.1.0
+	libc@0.2.191
+	libloading@0.8.9
+	libm@0.2.16
+	libredox@0.1.25
+	linux-raw-sys@0.4.15
+	linux-raw-sys@0.12.1
+	litemap@0.8.3
+	litrs@1.1.0
+	lock_api@0.4.14
+	log@0.4.35
+	memchr@2.8.4
+	memmap2@0.9.12
+	memoffset@0.9.1
+	miniz_oxide@0.8.9
+	miniz_oxide@0.9.1
+	moxcms@0.8.2
+	mozjpeg-sys@2.2.3
+	naga@27.0.3
+	ndk@0.9.0
+	ndk-context@0.1.1
+	ndk-sys@0.6.0+11769913
+	nohash-hasher@0.2.0
+	num-traits@0.2.19
+	num_enum@0.7.6
+	num_enum_derive@0.7.6
+	objc-sys@0.3.5
+	objc2@0.5.3
+	objc2@0.6.5
+	objc2-app-kit@0.2.2
+	objc2-app-kit@0.3.2
+	objc2-cloud-kit@0.2.2
+	objc2-contacts@0.2.2
+	objc2-core-data@0.2.2
+	objc2-core-foundation@0.3.2
+	objc2-core-graphics@0.3.2
+	objc2-core-image@0.2.2
+	objc2-core-location@0.2.2
+	objc2-encode@4.1.0
+	objc2-foundation@0.2.2
+	objc2-foundation@0.3.2
+	objc2-io-surface@0.3.2
+	objc2-link-presentation@0.2.2
+	objc2-metal@0.2.2
+	objc2-quartz-core@0.2.2
+	objc2-symbols@0.2.2
+	objc2-ui-kit@0.2.2
+	objc2-uniform-type-identifiers@0.2.2
+	objc2-user-notifications@0.2.2
+	once_cell@1.21.4
+	orbclient@0.3.55
+	owned_ttf_parser@0.25.3
+	parking_lot@0.12.5
+	parking_lot_core@0.9.12
+	percent-encoding@2.3.2
+	pin-project@1.2.0
+	pin-project-internal@1.2.0
+	pin-project-lite@0.2.19
+	pkg-config@0.3.34
+	plain@0.2.3
+	png@0.18.1
+	polling@3.12.0
+	pollster@0.4.0
+	portable-atomic@1.15.0
+	portable-atomic-util@0.2.8
+	potential_utf@0.1.6
+	proc-macro-crate@3.5.0
+	proc-macro2@1.0.107
+	profiling@1.0.18
+	pxfm@0.2.2
+	quick-error@2.0.1
+	quick-xml@0.41.0
+	quote@1.0.47
+	r-efi@7.2.0
+	raw-window-handle@0.6.2
+	redox_syscall@0.4.1
+	redox_syscall@0.5.18
+	redox_syscall@0.9.5
+	renderdoc-sys@1.1.0
+	rfd@0.17.2
+	rustc-hash@1.1.0
+	rustc-hash@2.1.5
+	rustc_version@0.4.1
+	rustix@0.38.44
+	rustix@1.1.6
+	rustversion@1.0.23
+	scoped-tls@1.0.1
+	scopeguard@1.2.0
+	semver@1.0.28
+	serde@1.0.230
+	serde_core@1.0.230
+	serde_derive@1.0.230
+	shlex@2.0.1
+	simd-adler32@0.3.10
+	simd_cesu8@1.2.1
+	simdutf8@0.1.5
+	slab@0.4.12
+	slotmap@1.1.1
+	smallvec@1.16.6
+	smithay-client-toolkit@0.19.2
+	smithay-client-toolkit@0.20.0
+	smithay-clipboard@0.7.3
+	smol_str@0.2.2
+	stable_deref_trait@1.2.1
+	static_assertions@1.1.0
+	syn@2.0.119
+	syn@3.0.10
+	synstructure@0.14.0
+	tempfile@3.27.0
+	thiserror@1.0.69
+	thiserror@2.0.21
+	thiserror-impl@1.0.69
+	thiserror-impl@2.0.21
+	tiff@0.11.3
+	tinystr@0.8.5
+	tokio@1.54.2
+	toml_datetime@1.1.3+spec-1.1.0
+	toml_edit@0.25.22+spec-1.1.0
+	toml_parser@1.1.7+spec-1.1.0
+	toml_writer@1.2.0+spec-1.1.0
+	tracing@0.1.45
+	tracing-core@0.1.37
+	ttf-parser@0.25.1
+	type-map@0.5.1
+	unicode-ident@1.0.27
+	unicode-segmentation@1.14.0
+	unicode-width@0.2.3
+	url@2.5.9
+	utf8_iter@1.1.0
+	utf_types@1.0.0
+	version_check@0.9.5
+	wasm-bindgen@0.2.130
+	wasm-bindgen-futures@0.4.80
+	wasm-bindgen-macro@0.2.130
+	wasm-bindgen-macro-support@0.2.130
+	wasm-bindgen-shared@0.2.130
+	wayland-backend@0.3.17
+	wayland-client@0.31.15
+	wayland-csd-frame@0.3.0
+	wayland-cursor@0.31.14
+	wayland-protocols@0.32.13
+	wayland-protocols-experimental@20250721.0.1
+	wayland-protocols-misc@0.3.12
+	wayland-protocols-plasma@0.3.12
+	wayland-protocols-wlr@0.3.12
+	wayland-scanner@0.31.11
+	wayland-sys@0.31.11
+	web-sys@0.3.107
+	web-time@1.1.0
+	webbrowser@1.2.8
+	weezl@0.1.12
+	wgpu@27.0.1
+	wgpu-core@27.0.3
+	wgpu-core-deps-windows-linux-android@27.0.0
+	wgpu-hal@27.0.4
+	wgpu-types@27.0.1
+	windows-link@0.2.1
+	windows-link@0.100.0
+	windows-link@0.101.0
+	windows-sys@0.52.0
+	windows-sys@0.59.0
+	windows-sys@0.61.2
+	windows-sys@0.101.0
+	windows-targets@0.52.6
+	windows_aarch64_gnullvm@0.52.6
+	windows_aarch64_msvc@0.52.6
+	windows_i686_gnu@0.52.6
+	windows_i686_gnullvm@0.52.6
+	windows_i686_msvc@0.52.6
+	windows_x86_64_gnu@0.52.6
+	windows_x86_64_gnullvm@0.52.6
+	windows_x86_64_msvc@0.52.6
+	winit@0.30.13
+	winnow@1.0.5
+	writeable@0.6.4
+	x11rb@0.13.2
+	x11rb-protocol@0.13.2
+	xcursor@0.3.12
+	xkbcommon-dl@0.4.2
+	xkeysym@0.2.1
+	xml-rs@0.8.29
+	yoke@0.8.4
+	yoke-derive@0.8.4
+	zerocopy@0.8.66
+	zerocopy-derive@0.8.66
+	zerofrom@0.1.8
+	zerofrom-derive@0.1.8
+	zerotrie@0.2.5
+	zerovec@0.11.9
+	zerovec-derive@0.11.7
+	zlib-rs@0.6.10
+	zune-core@0.5.5
+	zune-jpeg@0.5.17
+"
+RUST_MIN_VER="1.88.0"
+
+inherit cargo desktop xdg
+
+DESCRIPTION="Wayland image viewer with gallery navigation and HEIC support"
+HOMEPAGE="https://github.com/4ndrs/pureviewer"
+SRC_URI="
+	https://github.com/4ndrs/pureviewer/releases/download/v${PV}/PureViewer-${PV}-source.tar.gz
+	${CARGO_CRATE_URIS}
+"
+S="${WORKDIR}/PureViewer-${PV}"
+
+LICENSE="GPL-3+"
+# Bundled Rust dependencies, MozJPEG and fonts
+LICENSE+=" Apache-2.0 BSD CC0-1.0 IJG ISC MIT OFL-1.1 UbuntuFontLicense-1.0 Unicode-3.0 ZLIB"
+SLOT="0"
+KEYWORDS="~amd64"
+
+DEPEND="
+	dev-libs/wayland
+	>=media-libs/libheif-1.17:=[de265]
+	x11-libs/libxkbcommon
+"
+RDEPEND="
+	${DEPEND}
+	media-libs/libglvnd
+	|| ( sys-apps/xdg-desktop-portal gnome-extra/zenity )
+"
+BDEPEND="virtual/pkgconfig"
+
+src_configure() {
+	cargo_src_configure --locked
+}
+
+src_install() {
+	dobin "$(cargo_target_dir)/pureviewer"
+	dosym pureviewer /usr/bin/pview
+	domenu pureviewer.desktop
+	doicon -s 512 pureviewer.png
+	einstalldocs
+}
