@@ -3,7 +3,7 @@
 This overlay provides a live source ebuild for
 [AniTrack](https://github.com/4ndrs/anitrack), a desktop AniList tracker.
 
-## Install
+## Register and sync
 
 Run these commands as root with Git and app-eselect/eselect-repository installed.
 
@@ -11,6 +11,8 @@ Run these commands as root with Git and app-eselect/eselect-repository installed
 eselect repository add 4ndrs git https://github.com/4ndrs/gentoo-overlay.git
 emaint sync -r 4ndrs
 ```
+
+## AniTrack
 
 Add the following line to `/etc/portage/package.accept_keywords` or to a
 file inside it if it is a directory.
@@ -23,6 +25,32 @@ Install with `emerge --ask =media-video/anitrack-9999::4ndrs`. Portage
 fetches the upstream default branch and Cargo dependencies during unpack.
 It builds from source using the committed CSS and Cargo.lock. The package
 installs the executable, icon and desktop launcher.
+
+## PureViewer
+
+[PureViewer](https://github.com/4ndrs/pureviewer) is a Wayland image viewer.
+The 0.1.0 ebuild is in preparation. Wait for the upstream release and the
+overlay Manifest before installing. Then sync with `emaint sync -r 4ndrs`.
+
+On stable amd64, add this entry to `/etc/portage/package.accept_keywords`
+or a file inside that directory.
+
+```text
+=media-gfx/pureviewer-0.1.0::4ndrs ~amd64
+```
+
+Enable `de265` on `media-libs/libheif` for HEIC decoding. If disabled,
+add `media-libs/libheif de265` to `/etc/portage/package.use` or a file
+inside that directory. Install with the following command as root.
+
+```sh
+emerge --ask =media-gfx/pureviewer-0.1.0::4ndrs
+```
+
+Run `pureviewer` or `pview` in a Wayland session. For the file picker,
+configure a portal with a file chooser backend or install Zenity. The
+launcher and icon make PureViewer available in **Open With** and leave
+existing file associations unchanged.
 
 ## Update
 
@@ -38,4 +66,11 @@ no overlay update. Run `pkgcheck scan --exit error media-video/anitrack`
 from this checkout with a Gentoo repository available. Test installation
 from a registered checkout before publishing build changes.
 
-The ebuild is distributed under GPL-2. AniTrack uses GPL-3.0-or-later.
+For PureViewer, verify the release source against the approved revision
+and SHA256SUMS. Check the ebuild's CRATES and licenses against the
+released Cargo.lock before generating the Manifest. From the overlay root
+run `ebuild media-gfx/pureviewer/pureviewer-0.1.0.ebuild manifest` and
+`pkgcheck scan --exit error media-gfx/pureviewer`. Test the package in an
+isolated Gentoo environment before publishing.
+
+The ebuilds use GPL-2. AniTrack and PureViewer use GPL-3.0-or-later.
