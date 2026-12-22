@@ -1,0 +1,47 @@
+# Copyright 2026 PureViewer contributors
+# Distributed under the terms of the GNU General Public License v2
+
+EAPI=8
+
+RUST_MIN_VER="1.88.0"
+
+inherit cargo desktop git-r3 xdg
+
+DESCRIPTION="Wayland image viewer with gallery navigation and HEIC support"
+HOMEPAGE="https://github.com/4ndrs/pureviewer"
+EGIT_REPO_URI="https://github.com/4ndrs/pureviewer.git"
+
+LICENSE="GPL-3+"
+# Bundled Rust dependencies, MozJPEG and fonts
+LICENSE+=" Apache-2.0 BSD CC0-1.0 IJG ISC MIT OFL-1.1 UbuntuFontLicense-1.0 Unicode-3.0 ZLIB"
+SLOT="0"
+
+DEPEND="
+	dev-libs/wayland
+	>=media-libs/libheif-1.17:=[de265]
+	x11-libs/libxkbcommon
+"
+RDEPEND="
+	${DEPEND}
+	media-libs/libglvnd
+	|| ( sys-apps/xdg-desktop-portal gnome-extra/zenity )
+"
+BDEPEND="virtual/pkgconfig"
+
+src_unpack() {
+	git-r3_src_unpack
+	cd "${S}" || die
+	cargo_live_src_unpack
+}
+
+src_configure() {
+	cargo_src_configure --locked
+}
+
+src_install() {
+	dobin "$(cargo_target_dir)/pureviewer"
+	dosym pureviewer /usr/bin/pview
+	domenu pureviewer.desktop
+	doicon -s 512 pureviewer.png
+	einstalldocs
+}
