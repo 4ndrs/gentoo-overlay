@@ -1,7 +1,11 @@
 # 4ndrs Gentoo overlay
 
-This overlay provides a live source ebuild for
-[AniTrack](https://github.com/4ndrs/anitrack), a desktop AniList tracker.
+This Gentoo overlay packages two desktop applications.
+
+- [AniTrack](https://github.com/4ndrs/anitrack) tracks anime on AniList.
+  Its live ebuild builds the latest source from the default branch.
+- [PureViewer](https://github.com/4ndrs/pureviewer) displays images on
+  Wayland. Its versioned ebuild awaits the 0.1.0 release and Manifest.
 
 ## Register and sync
 
@@ -28,9 +32,8 @@ installs the executable, icon and desktop launcher.
 
 ## PureViewer
 
-[PureViewer](https://github.com/4ndrs/pureviewer) is a Wayland image viewer.
-The 0.1.0 ebuild is in preparation. Wait for the upstream release and the
-overlay Manifest before installing. Then sync with `emaint sync -r 4ndrs`.
+Wait for the upstream release and the overlay Manifest before installing
+PureViewer 0.1.0. Then sync with `emaint sync -r 4ndrs`.
 
 On stable amd64, add this entry to `/etc/portage/package.accept_keywords`
 or a file inside that directory.
@@ -54,9 +57,15 @@ existing file associations unchanged.
 
 ## Update
 
-Run `emaint sync -r 4ndrs` to refresh the ebuilds. To fetch and build the
-latest AniTrack source, run `emerge --ask =media-video/anitrack-9999::4ndrs`
-again. Syncing the overlay alone leaves the installed app unchanged.
+Run `emaint sync -r 4ndrs` as root to refresh the ebuilds. Installed
+applications stay unchanged until you run `emerge`.
+
+- **AniTrack** — Run `emerge --ask =media-video/anitrack-9999::4ndrs`
+  again to fetch and rebuild the latest source.
+- **PureViewer** — When the overlay adds a newer release, update any
+  version-specific keyword entry to match the new version. Run
+  `emerge --ask --update media-gfx/pureviewer::4ndrs` to review and
+  install the upgrade.
 
 ## Maintain
 
