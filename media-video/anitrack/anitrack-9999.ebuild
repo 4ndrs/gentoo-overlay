@@ -45,7 +45,7 @@ src_configure() {
 src_install() {
 	dobin "$(cargo_target_dir)/anitrack"
 	domenu packaging/linux/anitrack.desktop
-	doicon -s 1024 packaging/icons/anitrack.png
+	doicon -s scalable packaging/icons/anitrack.svg
 	dodoc LICENSE
 	einstalldocs
 }
