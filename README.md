@@ -1,15 +1,17 @@
 # 4ndrs Gentoo overlay
 
-This overlay builds two desktop applications from source.
+This overlay builds the following applications from source.
 
 - [AniTrack](https://github.com/4ndrs/anitrack) tracks anime on AniList.
   Choose a versioned release or the live build.
 - [PureViewer](https://github.com/4ndrs/pureviewer) displays images on
   Wayland, including HEIC photos. Choose a versioned release or the live build.
+- [PureStitch](https://github.com/4ndrs/purestitch) stitches anime camera pans
+  into PNGs from the terminal or mpv. Choose 0.1.0 or the live build.
 
-Both live ebuilds fetch the upstream default branch and Cargo dependencies
-during unpack, then build with the checked-in Cargo.lock. Each installs an
-executable, icon and desktop launcher.
+All live ebuilds fetch the upstream default branch and Cargo dependencies
+during unpack, then build with the checked-in Cargo.lock. AniTrack and PureViewer
+also install desktop launchers and icons.
 
 ## Register and sync
 
@@ -100,17 +102,72 @@ To follow the upstream default branch, opt in to this exact live ebuild.
 emerge --ask =media-gfx/pureviewer-9999::4ndrs
 ```
 
+## PureStitch
+
+Both builds install `/usr/bin/pstitch` and an optional mpv helper. They share
+slot `0`. Use one of the following keyword entries and commands.
+
+### PureStitch 0.1.0
+
+The [testing release](https://github.com/4ndrs/purestitch/releases/tag/v0.1.0)
+includes the locked Rust dependencies for offline compilation. If switching
+from live, remove the 9999 keyword entry first and expect a downgrade.
+
+```text
+=media-video/purestitch-0.1.0::4ndrs ~amd64
+```
+
+```sh
+emerge --ask =media-video/purestitch-0.1.0::4ndrs
+```
+
+### PureStitch live
+
+Follow the upstream default branch with this keyword entry and command.
+
+```text
+=media-video/purestitch-9999::4ndrs **
+```
+
+```sh
+emerge --ask =media-video/purestitch-9999::4ndrs
+```
+
+### Make a stitch
+
+Run `pstitch episode.mkv 12:33.500 12:37.200` with your own file and times.
+The PNG is written beside the video.
+
+For mpv, enable `javascript` on `media-video/mpv` and install
+[PureMPV](https://github.com/4ndrs/PureMPV#installation). As your normal
+user, link the packaged helper once so it follows package upgrades.
+
+```sh
+mkdir -p ~/.config/mpv/scripts
+ln -s /usr/share/purestitch/pstitch-helper.js ~/.config/mpv/scripts/pstitch-helper.js
+```
+
+If you already installed a copy, keep it or move it aside before linking.
+Restart mpv with PureMode on. Press **Ctrl+E** at each end of a pan,
+optionally select a crop with **C**, then press **Ctrl+J**. With
+[pwebm-helper](https://github.com/4ndrs/pwebm-helper) and
+[pwebm](https://github.com/4ndrs/pwebm) installed, use the same marks
+with **Ctrl+O** for WebM and **Ctrl+Shift+O** for MKV.
+Remove the symlink if you uninstall PureStitch.
+
 ## Update
 
 Run `emaint sync -r 4ndrs` as root to refresh the ebuilds. Syncing alone
 leaves installed applications unchanged.
 
-- For [AniTrack live](#anitrack-live) or [PureViewer live](#live-source), repeat
+- For [AniTrack live](#anitrack-live), [PureViewer live](#live-source) or
+  [PureStitch live](#purestitch-live), repeat
   the corresponding `emerge` command to fetch and rebuild the latest source.
 - For releases, update the version-specific keyword entry when a new
   release is available. Review the upgrade with
-  `emerge --ask --update media-video/anitrack::4ndrs` or
-  `emerge --ask --update media-gfx/pureviewer::4ndrs`.
+  `emerge --ask --update media-video/anitrack::4ndrs`,
+  `emerge --ask --update media-gfx/pureviewer::4ndrs` or
+  `emerge --ask --update media-video/purestitch::4ndrs`.
 
 ## Maintain
 
@@ -121,6 +178,7 @@ this checkout with a Gentoo repository available, run the relevant checks.
 ```sh
 pkgcheck scan --exit error media-video/anitrack
 pkgcheck scan --exit error media-gfx/pureviewer
+pkgcheck scan --exit error media-video/purestitch
 ```
 
 For a versioned AniTrack update, verify the release source against the signed
@@ -136,4 +194,8 @@ licenses against the released Cargo.lock. Run
 new version and repeat the package scan. Test installation from a
 registered checkout before publishing build changes.
 
-The ebuilds use GPL-2. AniTrack and PureViewer use GPL-3.0-or-later.
+For PureStitch updates, verify the release checksums and signed tag, compare
+the vendored dependencies to Cargo.lock and regenerate the Manifest.
+Check that both builds install the same helper path and run the CLI tests.
+
+The ebuilds use GPL-2. AniTrack, PureViewer and PureStitch use GPL-3.0-or-later.
