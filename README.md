@@ -7,7 +7,7 @@ This overlay builds the following applications from source.
 - [PureViewer](https://github.com/4ndrs/pureviewer) displays images on
   Wayland, including HEIC photos. Choose a versioned release or the live build.
 - [PureStitch](https://github.com/4ndrs/purestitch) stitches anime camera pans
-  into PNGs from the terminal or mpv. Choose 0.1.0 or the live build.
+  into PNGs from the terminal or mpv. Choose 0.2.0 or the live build.
 
 All live ebuilds fetch the upstream default branch and Cargo dependencies
 during unpack, then build with the checked-in Cargo.lock. AniTrack and PureViewer
@@ -107,18 +107,18 @@ emerge --ask =media-gfx/pureviewer-9999::4ndrs
 Both builds install `/usr/bin/pstitch` and an optional mpv helper. They share
 slot `0`. Use one of the following keyword entries and commands.
 
-### PureStitch 0.1.0
+### PureStitch 0.2.0
 
-The [testing release](https://github.com/4ndrs/purestitch/releases/tag/v0.1.0)
+The [testing release](https://github.com/4ndrs/purestitch/releases/tag/v0.2.0)
 includes the locked Rust dependencies for offline compilation. If switching
 from live, remove the 9999 keyword entry first and expect a downgrade.
 
 ```text
-=media-video/purestitch-0.1.0::4ndrs ~amd64
+=media-video/purestitch-0.2.0::4ndrs ~amd64
 ```
 
 ```sh
-emerge --ask =media-video/purestitch-0.1.0::4ndrs
+emerge --ask =media-video/purestitch-0.2.0::4ndrs
 ```
 
 ### PureStitch live
@@ -136,7 +136,10 @@ emerge --ask =media-video/purestitch-9999::4ndrs
 ### Make a stitch
 
 Run `pstitch episode.mkv 12:33.500 12:37.200` with your own file and times.
-The PNG is written beside the video.
+The CLI and mpv helper save PNGs in `~/Pictures/PureStitch/` using Unix
+microsecond filenames. Existing files are protected. See the
+[save settings](https://github.com/4ndrs/purestitch/blob/v0.2.0/README.md#saving-stitches)
+to change the directory or use video names.
 
 For mpv, enable `javascript` on `media-video/mpv` and install
 [PureMPV](https://github.com/4ndrs/PureMPV#installation). As your normal
