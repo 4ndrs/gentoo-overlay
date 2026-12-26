@@ -72,12 +72,12 @@ associations unchanged.
 
 ### Versioned release
 
-The [0.12.0 release](https://github.com/4ndrs/pureviewer/releases/tag/v0.12.0)
+The [0.13.0 release](https://github.com/4ndrs/pureviewer/releases/tag/v0.13.0)
 requires Rust 1.95 or newer. On stable amd64, add this keyword entry or
 replace the old keyword entry when upgrading.
 
 ```text
-=media-gfx/pureviewer-0.12.0::4ndrs ~amd64
+=media-gfx/pureviewer-0.13.0::4ndrs ~amd64
 ```
 
 Quit PureViewer before upgrading. If switching from live, remove the
@@ -85,7 +85,7 @@ PureViewer `9999` keyword entry first. Portage treats that switch as a
 downgrade. Use this command for new installs and upgrades from earlier releases.
 
 ```sh
-emerge --ask =media-gfx/pureviewer-0.12.0::4ndrs
+emerge --ask =media-gfx/pureviewer-0.13.0::4ndrs
 ```
 
 ### Live source
@@ -132,7 +132,7 @@ Repeat the package scan and check the offline build and launcher icon.
 For a versioned PureViewer update, verify the published source archive
 against the approved revision and SHA256SUMS. Check the crate list and
 licenses against the released Cargo.lock. Run
-`ebuild media-gfx/pureviewer/pureviewer-0.12.0.ebuild manifest` with the
+`ebuild media-gfx/pureviewer/pureviewer-0.13.0.ebuild manifest` with the
 new version and repeat the package scan. Test installation from a
 registered checkout before publishing build changes.
 
