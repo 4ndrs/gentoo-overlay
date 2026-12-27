@@ -98,9 +98,23 @@ To follow the upstream default branch, opt in to this exact live ebuild.
 =media-gfx/pureviewer-9999::4ndrs **
 ```
 
+The live build is image-only by default. For experimental video playback,
+add these entries to `/etc/portage/package.use` or a file inside that
+directory. The `video` flag requires libmpv 2 and `x11-misc/xdg-utils`.
+
+```text
+=media-gfx/pureviewer-9999::4ndrs video
+media-video/mpv libmpv
+```
+
+Install or rebuild the live package.
+
 ```sh
 emerge --ask =media-gfx/pureviewer-9999::4ndrs
 ```
+
+To use video after rebuilding, turn on **Settings → Experimental → Video
+playback** in PureViewer. Save, quit and reopen the app.
 
 ## PureStitch
 
