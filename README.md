@@ -33,19 +33,19 @@ desktop entry and icon. Quit AniTrack before switching.
 
 ### AniTrack release
 
-The [0.2.2 source archive](https://github.com/4ndrs/anitrack/releases/tag/v0.2.2)
+The [0.3.0 source archive](https://github.com/4ndrs/anitrack/releases/tag/v0.3.0)
 includes all locked Cargo dependencies. Portage builds it offline after fetching
 the archive. On stable amd64, accept the release with this entry.
 
 ```text
-=media-video/anitrack-0.2.2::4ndrs ~amd64
+=media-video/anitrack-0.3.0::4ndrs ~amd64
 ```
 
 When switching from live, remove the `9999` keyword entry first. Portage
-considers the switch a downgrade because 9999 sorts above 0.2.2.
+considers the switch a downgrade because 9999 sorts above 0.3.0.
 
 ```sh
-emerge --ask =media-video/anitrack-0.2.2::4ndrs
+emerge --ask =media-video/anitrack-0.3.0::4ndrs
 ```
 
 ### AniTrack live
@@ -187,7 +187,7 @@ pkgcheck scan --exit error media-video/purestitch
 For a versioned AniTrack update, verify the release source against the signed
 tag and SHA256SUMS. Check Cargo.lock, the vendor directory, Rust requirement
 and licenses. Copy the versioned ebuild to the new version and run
-`ebuild media-video/anitrack/anitrack-0.2.2.ebuild manifest` with that version.
+`ebuild media-video/anitrack/anitrack-0.3.0.ebuild manifest` with that version.
 Repeat the package scan and check the offline build and launcher icon.
 
 For a versioned PureViewer update, verify the published source archive
