@@ -15,6 +15,7 @@ LICENSE="GPL-3+"
 # Bundled Rust dependencies, MozJPEG and fonts
 LICENSE+=" Apache-2.0 BSD CC0-1.0 IJG ISC MIT OFL-1.1 UbuntuFontLicense-1.0 Unicode-3.0 ZLIB"
 SLOT="0"
+IUSE="video"
 
 DEPEND="
 	dev-libs/wayland
@@ -25,6 +26,10 @@ RDEPEND="
 	${DEPEND}
 	media-libs/libglvnd
 	|| ( sys-apps/xdg-desktop-portal gnome-extra/zenity )
+	video? (
+		media-video/mpv:0/2[libmpv]
+		x11-misc/xdg-utils
+	)
 "
 BDEPEND="virtual/pkgconfig"
 
@@ -35,6 +40,8 @@ src_unpack() {
 }
 
 src_configure() {
+	local myfeatures=()
+	use video && myfeatures+=( video )
 	cargo_src_configure --locked
 }
 

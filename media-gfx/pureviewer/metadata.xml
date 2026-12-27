@@ -2,6 +2,9 @@
 <!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
 <pkgmetadata>
 	<!-- maintainer-needed -->
+	<use>
+		<flag name="video">Enable experimental video playback with <pkg>media-video/mpv</pkg></flag>
+	</use>
 	<upstream>
 		<remote-id type="github">4ndrs/pureviewer</remote-id>
 	</upstream>
