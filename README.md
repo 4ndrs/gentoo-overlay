@@ -50,7 +50,12 @@ emerge --ask =media-video/anitrack-0.3.0::4ndrs
 
 ### AniTrack live
 
-To follow the upstream default branch, opt in to the live build.
+The live build follows the upstream default branch and requires Rust 1.96
+or newer. Enable at least one of the `wayland` (default) or `X` USE flags
+for your desktop. Slint can render in software without Vulkan. Signing in
+requires a running Secret Service provider.
+
+To opt in, add this keyword entry.
 
 ```text
 =media-video/anitrack-9999::4ndrs **
@@ -216,3 +221,4 @@ the vendored dependencies to Cargo.lock and regenerate the Manifest.
 Check that both builds install the same helper path and run the CLI tests.
 
 The ebuilds use GPL-2. AniTrack, PureViewer and PureStitch use GPL-3.0-or-later.
+The live AniTrack executable uses GPL-3.0-only under Slint’s GPL terms.
