@@ -3,7 +3,7 @@
 
 EAPI=8
 
-RUST_MIN_VER="1.89.0"
+RUST_MIN_VER="1.96.0"
 
 inherit cargo desktop git-r3 xdg
 
@@ -11,24 +11,32 @@ DESCRIPTION="Desktop AniList tracker with an offline SQLite library"
 HOMEPAGE="https://github.com/4ndrs/anitrack"
 EGIT_REPO_URI="https://github.com/4ndrs/anitrack.git"
 
-LICENSE="GPL-3+"
+# AniTrack is GPL-3+, but Slint's GPL option is version 3 only.
+LICENSE="GPL-3"
+# Bundled Rust dependencies and the Cantarell fallback font
+LICENSE+=" Apache-2.0 BSD BSD-2 CDLA-Permissive-2.0 ISC MIT MPL-2.0 OFL-1.1 Unicode-3.0 ZLIB"
 SLOT="0"
+IUSE="X +wayland"
+REQUIRED_USE="|| ( X wayland )"
 
 DEPEND="
 	dev-db/sqlite:3
-	dev-libs/glib:2
-	dev-libs/openssl:=
-	net-libs/libsoup:3.0
-	net-libs/webkit-gtk:4.1
+	media-libs/fontconfig
 	sys-apps/dbus
-	x11-libs/gtk+:3
-	x11-misc/xdotool:=
 "
+# winit loads the display libraries at runtime.
 RDEPEND="
-	dev-libs/libayatana-appindicator
 	${DEPEND}
 	virtual/secret-service
+	x11-libs/libxkbcommon
 	x11-misc/xdg-utils
+	X? (
+		x11-libs/libX11
+		x11-libs/libXcursor
+		x11-libs/libXi
+		x11-libs/libxkbcommon[X]
+	)
+	wayland? ( dev-libs/wayland )
 "
 BDEPEND="virtual/pkgconfig"
 
@@ -46,6 +54,6 @@ src_install() {
 	dobin "$(cargo_target_dir)/anitrack"
 	domenu packaging/linux/anitrack.desktop
 	doicon -s scalable packaging/icons/anitrack.svg
-	dodoc LICENSE
+	dodoc LICENSE packaging/fonts-OFL.txt
 	einstalldocs
 }
