@@ -37,19 +37,19 @@ software without Vulkan. Signing in requires a running Secret Service provider.
 
 ### AniTrack release
 
-The [0.6.0 source archive](https://github.com/4ndrs/anitrack/releases/tag/v0.6.0)
+The [0.6.1 source archive](https://github.com/4ndrs/anitrack/releases/tag/v0.6.1)
 includes all locked Cargo dependencies. Portage builds it offline after fetching
 the archive. On stable amd64, accept the release with this entry.
 
 ```text
-=media-video/anitrack-0.6.0::4ndrs ~amd64
+=media-video/anitrack-0.6.1::4ndrs ~amd64
 ```
 
 When switching from live, remove the `9999` keyword entry first. Portage
-considers the switch a downgrade because 9999 sorts above 0.6.0.
+considers the switch a downgrade because 9999 sorts above 0.6.1.
 
 ```sh
-emerge --ask =media-video/anitrack-0.6.0::4ndrs
+emerge --ask =media-video/anitrack-0.6.1::4ndrs
 ```
 
 ### AniTrack live
@@ -205,7 +205,7 @@ pkgcheck scan --exit error media-video/purestitch
 For a versioned AniTrack update, verify the release source against the signed
 tag and SHA256SUMS. Check Cargo.lock, the vendor directory, Rust requirement
 and licenses. Copy the versioned ebuild to the new version and run
-`ebuild media-video/anitrack/anitrack-0.6.0.ebuild manifest` with that version.
+`ebuild media-video/anitrack/anitrack-0.6.1.ebuild manifest` with that version.
 Repeat the package scan and check the offline build and launcher icon.
 
 For a versioned PureViewer update, verify the published source archive
@@ -220,4 +220,4 @@ the vendored dependencies to Cargo.lock and regenerate the Manifest.
 Check that both builds install the same helper path and run the CLI tests.
 
 The ebuilds use GPL-2. AniTrack, PureViewer and PureStitch use GPL-3.0-or-later.
-AniTrack 0.6.0 and live executables use GPL-3.0-only under Slint’s GPL terms.
+AniTrack 0.6.1 and live executables use GPL-3.0-only under Slint’s GPL terms.
