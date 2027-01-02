@@ -5,7 +5,7 @@ This overlay builds the following applications from source.
 - [AniTrack](https://github.com/4ndrs/anitrack) tracks anime on AniList.
   Choose a versioned release or the live build.
 - [PureViewer](https://github.com/4ndrs/pureviewer) displays images on
-  Wayland, including HEIC photos. Choose a versioned release or the live build.
+  Wayland. Both the versioned release and the live build support HEIC by default.
 - [PureStitch](https://github.com/4ndrs/purestitch) stitches anime camera pans
   into PNGs from the terminal or mpv. Choose 0.2.0 or the live build.
 
@@ -66,7 +66,17 @@ emerge --ask =media-video/anitrack-9999::4ndrs
 
 ## PureViewer
 
-Enable `de265` on `media-libs/libheif` for HEIC decoding. If disabled,
+The 0.29.0 release requires libheif. The live build enables HEIC decoding
+by default with the `heif` USE flag. To drop the libheif dependency and
+omit HEIC and HEIF from **Open With**, add this entry to
+`/etc/portage/package.use` or a file inside that directory. The `video`
+flag works independently.
+
+```text
+=media-gfx/pureviewer-9999::4ndrs -heif
+```
+
+For HEIC decoding, enable `de265` on `media-libs/libheif`. If disabled,
 add `media-libs/libheif de265` to `/etc/portage/package.use` or a file
 inside that directory. For the file picker, configure a portal with a
 file chooser backend or install Zenity.
